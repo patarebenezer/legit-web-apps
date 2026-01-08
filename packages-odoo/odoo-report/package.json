@@ -1,0 +1,53 @@
+{
+  "name": "@odoo/report",
+  "version": "0.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "ERP Team",
+  "license": "ISC",
+  "dependencies": {
+    "@odoo/utils": "*",
+    "@odoo/auth": "*",
+    "tsconfig": "*",
+    "moment": "^2.29.4",
+    "@mui/x-date-pickers": "5.0.20",
+    "@mui/x-date-pickers-pro": "^6.5.0",
+    "dayjs": "^1.11.7"
+  },
+  "devDependencies": {
+    "dts-cli": "^1.6.3",
+    "tsup": "^6.5.0"
+  },
+  "peerDependencies": {
+    "odoo": "*",
+    "@emotion/react": "^11.10.4",
+    "@emotion/styled": "^11.10.4",
+    "@mui/icons-material": "^5.10.9",
+    "@mui/material": "^5.10.9",
+    "@reduxjs/toolkit": "^1.8.5",
+    "@tanstack/react-query": "4.24.10",
+    "@types/react": "^18.0.17",
+    "bootstrap": "^5.2.2",
+    "material-react-table": "^1.9.3",
+    "next": "12.3.1",
+    "react": "18.2.0",
+    "react-redux": "8.0.4",
+    "react-hook-form": "7.38.0",
+    "react-select": "^5.5.1",
+    "reactstrap": "^9.1.4",
+    "redux-saga": "^1.2.1"
+  }
+}

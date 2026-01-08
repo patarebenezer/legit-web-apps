@@ -1,0 +1,35 @@
+# This Dockerfile is copy-pasted into our main docs at /docs/handbook/deploying-with-docker.
+# Make sure you update both files!
+
+# FROM node:alpine AS builder
+# # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
+# RUN apk add --no-cache libc6-compat
+# RUN apk update
+# # Set working directory
+# WORKDIR /app
+# RUN yarn global add turbo
+# COPY . .
+# RUN turbo prune --scope=fooma --docker
+
+
+FROM node:18-alpine
+WORKDIR /app
+
+# Don't run production as root
+
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nextjs -u 1001
+USER nextjs
+
+
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/.next/standalone ./
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/.next/static ./apps/fooma-wifi/.next/static
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/public ./apps/fooma-wifi/public
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/.next ./apps/fooma-wifi/.next
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/next.config.js ./apps/fooma-wifi/next.config.js
+COPY --chown=nextjs:nodejs /out/full/apps/fooma-wifi/next-i18next.config.js ./apps/fooma-wifi/next-i18next.config.js
+
+EXPOSE 3000
+
+CMD node apps/fooma-wifi/server.js
+

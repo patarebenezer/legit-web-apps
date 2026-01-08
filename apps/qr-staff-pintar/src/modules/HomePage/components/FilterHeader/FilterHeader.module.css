@@ -1,0 +1,22 @@
+.filter-date {
+    background-color: theme('colors.scl-green.10');
+    color: theme('colors.scl-green.100');
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-status {
+    background-color: theme('colors.scl-green.10');
+    color: theme('colors.white.80');
+    font-size: 14px;
+    border-width: 1px;
+    border-color: theme('colors.white.80');
+    cursor: pointer;
+}
+
+.filter-status.active {
+    background-color: theme('colors.scl-green.10');
+    color: theme('colors.scl-green.100');
+    border-width: 1px;
+    border-color: transparent;
+}

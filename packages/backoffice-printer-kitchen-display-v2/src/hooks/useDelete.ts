@@ -1,0 +1,11 @@
+import { useMutation } from '@tanstack/react-query'
+import * as services from '../service/index'
+
+const useDelete = () => {
+  const data = useMutation(async (payload: string) => {
+    return await services.onRequestDelete(payload)
+  })
+  return data
+}
+
+export default useDelete

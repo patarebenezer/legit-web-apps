@@ -1,0 +1,24 @@
+.radio-button-custom {
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
+    border-width: 1px;
+    border-color: theme('colors.white.70');
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.radio-button-custom.active {
+    border-color: theme('colors.scl-green.100');
+}
+
+.radio-dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 100%;
+}
+
+.radio-dot.active {
+    background-color: theme('colors.scl-green.100');
+}

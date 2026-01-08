@@ -1,0 +1,33 @@
+import { useQuery } from '@tanstack/react-query'
+import * as services from '../service/index'
+import { IPropsGetListOutlet } from '../types'
+import type { PaginationState } from '@tanstack/react-table'
+
+interface IProps {
+  globalFilterOutlet: string
+  paginationOutlet: PaginationState
+}
+
+const useGetListOutlet = (props: IProps) => {
+  const { globalFilterOutlet, paginationOutlet } = props
+
+  const data = useQuery(
+    ['get-list-data-outlet', globalFilterOutlet, paginationOutlet.pageIndex, paginationOutlet.pageSize],
+    async () => {
+      const filter: IPropsGetListOutlet = {
+        pageSize: paginationOutlet.pageSize,
+        pageIndex: paginationOutlet.pageIndex,
+        search: globalFilterOutlet
+      }
+
+      return await services.eventOnRequestDataOutlet(filter)
+    },
+    {
+      keepPreviousData: true,
+      refetchOnWindowFocus: false
+    }
+  )
+  return data
+}
+
+export default useGetListOutlet

@@ -1,0 +1,7 @@
+export { default as ModalViewImages } from './ModalViewImages'
+export { default as ModalWhatsapp } from './ModalWhatsapp'
+export { default as ModalStatus } from './ModalStatus'
+export { default as ModalVisitPurpose } from './ModalVisitPurpose'
+export { default as ModalTimeAvailable } from './ModalTimeAvailable'
+export { default as QrReader } from './QrScanner'
+export { default as ModalDetail } from './ModalDetail'

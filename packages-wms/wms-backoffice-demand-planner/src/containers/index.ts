@@ -1,0 +1,7 @@
+export { default as DemandPlannerHomePage } from './HomePage/DemandPlanner'
+export { default as MarketingHomePage } from './HomePage/Marketing'
+export { default as SupplyChainManagerHomePage } from './HomePage/SupplyChainManager'
+export { default as DemandPlannerGeneratedForecastHistoryDetailPage } from './GeneratedForecastHistoryDetail/DemandPlanner'
+export { default as MarketingGeneratedForecastHistoryDetailPage } from './GeneratedForecastHistoryDetail/Marketing'
+export { default as DemandPlannerAnalyzeForecastHistoryPage } from './AnalyzeForecastHistory/DemandPlanner'
+export { default as SupplyChainManagerAnalyzeForecastHistoryPage } from './AnalyzeForecastHistory/SupplyChainManager'

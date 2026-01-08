@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+#nprogress div.bar {
+  background: red;
+  height: 2px;
+}
+
+.radial-gradient-scaffold {
+  background: radial-gradient(100% 100% at 50% 100%, #0a0d2c 51.32%, rgba(10, 13, 44, 0) 100%),
+    linear-gradient(180deg, rgba(10, 13, 44, 0) 0%, rgba(10, 13, 44, 0.8) 37.83%);
+}
+
+.linear-gradient-scaffold {
+  background: linear-gradient(180deg, rgba(10, 13, 44, 0) 0%, #0a0d2c 80.83%);
+  transform: matrix(1, 0, 0, -1, 0, -100);
+}

@@ -1,0 +1,32 @@
+import { useQuery } from '@tanstack/react-query'
+import * as services from '../service/index'
+import type { PaginationState } from '@tanstack/react-table'
+
+interface IProps {
+  globalFilter: string
+  pagination: PaginationState
+}
+
+const useGetListTable = (props: IProps) => {
+  const { globalFilter, pagination } = props
+
+  const data = useQuery(
+    ['pop-up-pwa-list-table', globalFilter, pagination.pageIndex, pagination.pageSize],
+    async () => {
+      const filter = {
+        limit: pagination.pageSize,
+        orderBy: 'createdAt',
+        pageIndex: pagination.pageIndex,
+        search: globalFilter,
+        sortBy: 'desc'
+      }
+
+      const { data: axiosData } = await services.popUpPWAOnRequestListTable(filter)
+      return axiosData
+    },
+    { keepPreviousData: true }
+  )
+  return data
+}
+
+export default useGetListTable

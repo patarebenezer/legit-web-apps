@@ -1,0 +1,37 @@
+.running-image-container {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(76.93deg, #ff0a44 -24.69%, #fff58f 127.97%);
+}
+
+.running-image-wrapper {
+  display: flex;
+  animation: marquee 10s linear infinite;
+}
+
+.running-image {
+  flex-shrink: 0;
+  width: 20%;
+  height: auto;
+}
+
+@media only screen and (max-width: 768px) {
+  .running-image-wrapper {
+    animation: marquee 4s linear infinite;
+  }
+
+  .running-image {
+    flex-shrink: 0;
+    width: 50%;
+    height: auto;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}

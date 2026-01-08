@@ -1,0 +1,235 @@
+@import "preflight.css";
+
+@tailwind base;
+@tailwind utilities;
+@tailwind components;
+
+@import url('/fonts/stylesheet.css');
+@import './colors.css';
+@import './ModalCalendar.css';
+
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* body {
+  overflow: hidden;
+}
+
+*/
+
+/* card campaign list and detail */
+
+.list-campaign {
+  background-color: theme('colors.white.5');
+  /* cursor: pointer; */
+}
+
+.status-Running {
+  background-color: theme('colors.scl-green.10');
+}
+
+.status-Upcoming {
+  background-color: theme('colors.radical-red.100')
+}
+
+
+/* text input */
+
+.floating-label {
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.5s ease-in-out;
+  color: theme('colors.white.50');
+}
+
+.floating-label.active {
+  transform: translateY(-60%);
+  font-size: 12px;
+}
+
+.floating-label.inactive {
+  transform: translateY(0);
+  font-size: 16px;
+}
+
+.input-field {
+  color: white;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.error-label-field {
+  opacity: 0;
+  transition: transform 0.9s ease-in-out;
+}
+
+.error-label-field.active {
+  opacity: 1;
+}
+
+/* bounce right modalconfirmation */
+
+.bounce-right {
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateX(-40%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+
+  50% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* modal calender */
+
+.bottom-sheet-calender {
+  background-color: #fff;
+  box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.5s ease-in-out;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.3);
+  bottom: 0;
+  position: fixed;
+  height: 100%;
+  padding: 0;
+  left: 0;
+  right: 0;
+}
+
+.bottom-sheet-calender.active {
+  transform: translateY(0);
+}
+
+.bottom-sheet-calender.inactive {
+  display: none;
+  transform: translateY(100%);
+}
+
+
+/* pull to refresh (from docs) */
+
+.ptr__pull-down--pull-more {
+  color: theme('colors.white.50');
+  text-align: center;
+}
+
+.lds-ellipsis div {
+  background-color: theme('colors.white.80') !important;
+  text-align: center;
+}
+
+
+/* tabs (from docs) */
+
+.react-tabs__tab--selected {
+  padding-bottom: 4px;
+  box-shadow: 0px 10px 0px -9px theme('colors.dandelion.500');
+}
+
+.react-tabs__tab {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  position: relative;
+}
+
+
+/* media screen */
+/* ipad / tablet : 820px */
+@media (min-width: 820px) {
+  .mw-480 {
+    width: 500px;
+    height: 100vh;
+  }
+
+  body {
+    align-items: center !important;
+    justify-content: center !important;
+    display: flex !important;
+    background-image: url('../assets/image/background.png');
+    background-size: cover;
+  }
+}
+
+@media (max-width: 499px) {
+  .mw-480 {
+    min-width: 100% !important;
+    align-self: center;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0;
+  }
+}
+
+
+.content-cs {
+  min-height: 100vh;
+  overflow-y: scroll;
+  overscroll-behavior: none;
+}
+
+
+/* break-span */
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+  width: 100%;
+
+}
+
+
+.break-span {
+  display: block;
+  margin-bottom: 0.5em;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.white.20');
+  border-radius: 10px;
+}

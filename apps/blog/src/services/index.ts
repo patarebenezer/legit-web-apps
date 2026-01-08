@@ -1,0 +1,7 @@
+export * from './getCategories'
+export * from './getLatestPosts'
+export * from './getLatestPostsByCategory'
+export * from './getPostBySlug'
+export * from './getPostsByCategory'
+export * from './getAllPostsSlug'
+export * from './getCategoryBySlug'

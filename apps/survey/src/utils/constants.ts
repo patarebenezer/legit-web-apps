@@ -1,0 +1,7 @@
+export const appVersion = '0.0.1'
+export const baseUrl = 'https://fooma.labstech.asia/api/v1/'
+export const deeplink = 'https://fooma-dev.onelink.me/womd/FoomaFinishSurvey'
+export const deeplinkCartBill = 'foomadev://'
+export const deeplinkGeneralSurvey = 'https://fooma-dev.onelink.me/womd/FoomaCallbackGeneralSurvey2023'
+export const deeplinkToVoucherList = 'https://fooma-dev.onelink.me/womd/VoucherForYou'
+export const linkToFoomaPwa = 'https://dinein-fooma.labstech.asia'

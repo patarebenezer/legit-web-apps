@@ -1,0 +1,5 @@
+export { default as InputCheckBox } from './CheckBox'
+export { default as InputRadio } from './Radio'
+export { default as InputRange } from './Range'
+export { default as InputText } from './Text'
+export { default as InputTextArea } from './TextArea'

@@ -1,0 +1,33 @@
+{
+  "name": "@middleware/assets",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "postinstall": "npx tsc --declaration",
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "Soleh Setiawan",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "eslint": "^8.48.0",
+    "@types/react": "18.0.17",
+    "dts-cli": "^1.6.3",
+    "tsup": "^6.5.0"
+  },
+  "peerDependencies": {
+    "react": "18.2.0",
+    "babel-plugin-inline-react-svg": "^2.0.2"
+  }
+}

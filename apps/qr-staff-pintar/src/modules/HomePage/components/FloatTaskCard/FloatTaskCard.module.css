@@ -1,0 +1,49 @@
+.float-task-card {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    background-image: linear-gradient(to left, theme('colors.scl-primary.100'), theme('colors.fooma.yellow'));
+}
+
+.task-container {
+    display: flex;
+    align-items: center;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.round-indicator {
+    margin-left: auto;
+    margin-top: -2px;
+}
+
+
+/* .float-task-card:before {
+    content: "";
+    background-image: conic-gradient(theme('colors.scl-primary.100') 0deg,
+            transparent 100deg);
+    height: 2300%;
+    width: 100%;
+    position: absolute;
+    animation: rotate 4s infinite linear;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(-360deg);
+    }
+} */
+
+@media (min-width: 500px) {
+    .float-task-card {
+        max-width: calc(500px - 50px);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 499px) {
+    .float-task-card {
+        margin: 0 23px 0 24px;
+    }
+}

@@ -1,0 +1,17 @@
+.search-cs {
+    background-color: theme('colors.white.5');
+}
+
+.search-area {
+    height: 100%;
+    width: 100%;
+    color: white;
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.search-area::placeholder {
+    color: theme('colors.white.50');
+    font-size: 16px;
+}

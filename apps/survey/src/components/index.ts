@@ -1,0 +1,6 @@
+export { default as AlertFeedback } from './Alert/Feedback'
+export { default as Button } from './Button'
+export { default as HeaderFeedback } from './Header/Feedback'
+export { default as InputFeedback } from './Input/Feedback'
+export { default as InputSurvey } from './Input/Survey'
+export { default as Loading } from './Loading'

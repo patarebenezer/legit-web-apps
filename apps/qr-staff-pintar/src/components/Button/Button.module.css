@@ -1,0 +1,9 @@
+.pressed {
+    transform: scale(0.9);
+    transition: transform 0.2s ease;
+}
+
+.pressed-icon {
+    transform: scale(0.6);
+    transition: transform 0.2s ease;
+}

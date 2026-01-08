@@ -1,0 +1,147 @@
+{
+  "name": "legit-web-apps",
+  "version": "0.0.0",
+  "author": {
+    "name": "Ajie Hatajie",
+    "email": "ajie.hatajie@legit-group.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "packages-esbfinance/*",
+      "packages-fooma/*",
+      "packages-prpo/*",
+      "packages-odoo/*",
+      "packages-middleware/*",
+      "packages-wms/*"
+    ],
+    "nohoist": []
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --filter=backoffice --filter=@backoffice/* --parallel",
+    "dev:backoffice-wms": "turbo run dev --filter=backoffice --filter=@backoffice/auth --filter=@backoffice/utils --filter=@wms-backoffice/* --parallel",
+    "dev:backoffice": "turbo run dev --filter=backoffice --filter=@backoffice/auth --filter=@backoffice/utils --filter=@backoffice/components  --filter=@backoffice/reedemitem --parallel",
+    "dev:backoffice-oms": "turbo run dev --filter=backoffice --filter=@backoffice/auth --filter=@backoffice/utils --filter=@backoffice/components  --filter=@backoffice/variant-v2 --filter=@backoffice/outletv2 --parallel",
+    "dev:fooma": "turbo run dev --filter=fooma --filter=@fooma/* --parallel",
+    "dev:microsite": "turbo run dev --filter=microsite --parallel",
+    "dev:esbfinance": "turbo run dev --filter=esbfinance --filter=@esbfinance/* --parallel",
+    "dev:mlegit": "turbo run dev --filter=micrositelegit --filter=@micrositelegit/* --parallel",
+    "dev:prpo": "turbo run dev --filter=prpo --filter=@prpo/* --parallel",
+    "dev:odoo": "turbo run dev --filter=odoo --filter=@odoo/* --parallel",
+    "dev:blog": "turbo run dev --filter=blog --parallel",
+    "dev:campaign": "turbo run dev --filter=campaign --parallel",
+    "dev:survey": "turbo run dev --filter=survey --parallel",
+    "dev:middleware": "turbo run dev --filter=middleware --filter=@middleware/* --parallel",
+    "dev:qrstaffpintar": "turbo run dev --filter=qr-staff-pintar --parallel",
+    "dev:wms": "turbo run dev --filter=wms-backoffice --filter=@backoffice/utils --filter=@backoffice/components --filter=@backoffice/auth --filter=@wms-backoffice/* --filter=@wms-backoffice/multi-ecosystem --parallel",
+    "dev:wifi": "turbo run dev --filter=fooma-wifi --parallel",
+    "watch": "turbo run watch --parallel",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "prettier": "npx prettier --write . && git add .",
+    "husky:setup": "npx husky-init && npm run husky:commitlint && npm run husky:prettier && npm run husky:lint",
+    "husky:commitlint": "npx husky add .husky/commit-msg 'npx --no-install commitlint --edit'",
+    "husky:prettier": "npx husky set .husky/pre-commit 'npm run prettier'",
+    "husky:lint": "npx husky add .husky/pre-commit 'npm run lint'",
+    "prepare": "husky install",
+    "packages:generate": "bash repo-generated/packages-generated.sh",
+    "clean:module": "bash repo-generated/clean_module.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "17.6.5",
+    "@commitlint/config-conventional": "17.6.5",
+    "eslint-config-custom": "*",
+    "husky": "8.0.3",
+    "lint-staged": "13.2.2",
+    "prettier": "3.0.3",
+    "turbo": "1.10.16"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {},
+  "packageManager": "yarn@1.22.19",
+  "lint-staged": {
+    "apps/backoffice/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/blog/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/campaign/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/esbfinance/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/fooma/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/microsite/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/microsite-legit/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/middleware/*.{js,ts,jsx,tsx}": [
+      "prettier --config apps/middleware/.prettierrc.js --write",
+      "eslint --config apps/middleware/.eslintrc.js apps/middleware/src",
+      "git add"
+    ],
+    "apps/odoo/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/prpo/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/survey/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "apps/wms-backoffice/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages-fooma/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages-esbfinance/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages-prpo/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages-odoo/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ],
+    "packages-middleware/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config apps/middleware/.prettierrc.js --write",
+      "git add"
+    ],
+    "packages-wms/**/*.{js,ts,jsx,tsx}": [
+      "prettier --config .prettierrc.js --write",
+      "git add"
+    ]
+  }
+}

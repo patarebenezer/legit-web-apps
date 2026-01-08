@@ -1,0 +1,122 @@
+.bottom-sheet {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    position: fixed;
+    bottom: 0;
+    /* top: 0; */
+    /* height: 100vh; */
+    left: 0;
+    width: 100%;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: 0.1s linear;
+}
+
+.bottom-sheet.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bottom-sheet .sheet-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+    background: black
+}
+
+.bottom-sheet .content {
+    width: 100%;
+    position: relative;
+    background: theme('colors.fooma.primary');
+    max-height: 100vh;
+    height: 50vh;
+    padding: 25px 0px;
+    transform: translateY(100%);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 10px 20px theme('colors.white.5');
+    transition: 0.3s ease;
+}
+
+.bottom-sheet.show .content {
+    transform: translateY(0%);
+}
+
+.bottom-sheet.dragging .content {
+    transition: none;
+}
+
+.bottom-sheet.fullscreen .content {
+    border-radius: 0;
+}
+
+.bottom-sheet .header {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0px 30px;
+}
+
+.title-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* .header .drag-icon {
+    cursor: grab;
+    user-select: none;
+    padding: 15px;
+    margin-top: -15px;
+    display: flex;
+    justify-content: center;
+} */
+
+/* .header .drag-icon span {
+    height: 4px;
+    width: 40px;
+    display: block;
+    background: theme('colors.white.5');
+    border-radius: 50px;
+} */
+
+.bottom-sheet .body {
+    height: 100%;
+    overflow: scroll;
+    overscroll-behavior: none;
+}
+
+
+.bottom-sheet .body h2 {
+    font-size: 1.8rem;
+}
+
+.bottom-sheet .body p {
+    margin-top: 20px;
+    font-size: 1.05rem;
+}
+
+
+/* media screen */
+/* ipad or tablet : 820px */
+@media (min-width: 820px) {
+    .bottom-sheet .content {
+        width: 500px;
+        height: 100vh;
+    }
+}
+
+@media (max-width: 499px) {
+    .bottom-sheet .content {
+        min-width: 100% !important;
+        align-self: center;
+    }
+}

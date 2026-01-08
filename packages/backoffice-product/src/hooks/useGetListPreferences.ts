@@ -1,0 +1,23 @@
+import { useQuery } from '@tanstack/react-query'
+import * as services from '../service/index'
+
+const useGetListPreferences = () => {
+  const data = useQuery(
+    ['list-preferences'],
+    async () => {
+      const filter = {
+        preferenceId: null,
+        category: '',
+        preferenceItem: '',
+        search: ''
+      }
+
+      const { data: axiosData } = await services.productOnrequestListPreferences(filter)
+      return axiosData
+    },
+    { keepPreviousData: true }
+  )
+  return data
+}
+
+export default useGetListPreferences

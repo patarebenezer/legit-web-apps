@@ -1,0 +1,25 @@
+// ** MUI Import
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import { GripLogo } from '@middleware/assets';
+
+const FallbackSpinner = () => {
+  // ** Hook
+
+  return (
+    <Box
+      sx={{
+        height: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        flexDirection: 'column',
+        justifyContent: 'center'
+      }}
+    >
+      <GripLogo />
+      <CircularProgress disableShrink sx={{ mt: 6 }} />
+    </Box>
+  );
+};
+
+export default FallbackSpinner;

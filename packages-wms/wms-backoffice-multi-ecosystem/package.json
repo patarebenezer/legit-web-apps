@@ -1,0 +1,35 @@
+{
+  "name": "@wms-backoffice/multi-ecosystem",
+  "version": "0.0.4",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "ilmi nur azis aqli mubarok",
+  "license": "ISC",
+  "dependencies": {
+    "tsconfig": "*"
+  },
+  "devDependencies": {
+    "dts-cli": "^1.6.3",
+    "tsup": "^6.5.0"
+  },
+  "peerDependencies": {
+    "wms-backoffice": "*",
+    "@reduxjs/toolkit": "^1.8.5",
+    "@types/react": "^18.0.17",
+    "next": "12.3.1",
+    "react": "18.2.0"
+  }
+}

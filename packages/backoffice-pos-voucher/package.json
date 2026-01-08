@@ -1,0 +1,57 @@
+{
+  "name": "@backoffice/pos-voucher",
+  "version": "0.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "raden rizky",
+  "license": "ISC",
+  "dependencies": {
+    "@backoffice/utils": "*",
+    "@backoffice/components": "*",
+    "@mui/icons-material": "5.10.9",
+    "@mui/lab": "^5.0.0-alpha.108",
+    "@mui/material": "5.10.11",
+    "@mui/x-data-grid": "5.17.9",
+    "mdi-material-ui": "^7.6.0",
+    "react-redux": "8.0.5",
+    "react-draft-wysiwyg": "1.15.0",
+    "draft-js": "0.11.7",
+    "draftjs-to-html": "0.9.1",
+    "html-to-draftjs": "1.5.0",
+    "moment": "^2.29.4",
+    "tsconfig": "*"
+  },
+  "devDependencies": {
+    "dts-cli": "^1.6.0",
+    "tsup": "^6.2.3"
+  },
+  "peerDependencies": {
+    "@emotion/react": "11.10.5",
+    "@emotion/styled": "11.10.5",
+    "@hookform/resolvers": "^2.9.10",
+    "backoffice": "*",
+    "@mui/utils": "5.10.9",
+    "@reduxjs/toolkit": "^1.8.5",
+    "@tanstack/react-query": "4.12.0",
+    "@types/react": "^18.0.17",
+    "material-react-table": "^1.2.10",
+    "react": "18.2.0",
+    "react-hook-form": "7.38.0",
+    "react-select": "^5.5.1",
+    "redux-saga": "^1.2.1",
+    "next": "12.3.1"
+  }
+}

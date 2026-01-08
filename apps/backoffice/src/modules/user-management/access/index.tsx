@@ -1,0 +1,8 @@
+import React from 'react'
+import { Access } from '@backoffice/usermanagement'
+
+const MainComponent = () => {
+  return <Access />
+}
+
+export default MainComponent

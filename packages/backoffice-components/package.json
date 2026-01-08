@@ -1,0 +1,31 @@
+{
+  "name": "@backoffice/components",
+  "version": "0.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "ajie hatajie",
+  "license": "ISC",
+  "dependencies": {
+    "@backoffice/utils": "*",
+    "@types/react": "^18.0.17",
+    "tsconfig": "*"
+  },
+  "devDependencies": {
+    "dts-cli": "^1.6.3",
+    "react": "^18.2.0",
+    "tsup": "^6.5.0"
+  }
+}

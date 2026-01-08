@@ -1,0 +1,42 @@
+{
+  "name": "@middleware/components",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": true,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "postinstall": "npx tsc --declaration",
+    "test": "jest -u",
+    "build": "tsup --minify",
+    "dev": "tsup --watch",
+    "lint": "TIMING=1 eslint src --fix",
+    "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+  },
+  "author": "deny wahyu",
+  "license": "ISC",
+  "dependencies": {
+    "@middleware/types": "1.0.0",
+    "@middleware/utils": "1.0.0"
+  },
+
+  "devDependencies": {
+    "eslint": "^8.48.0",
+    "@types/react": "^18.0.17",
+    "dts-cli": "^1.6.3",
+    "tsup": "^6.5.0"
+  },
+
+  "peerDependencies": {
+    "react": "18.2.0",
+    "@mui/material": "5.10.11",
+    "@mui/icons-material": "5.10.9",
+    "material-react-table": "^1.5.10",
+    "lodash": "^4.17.21",
+    "dayjs": "^1.11.7"
+  }
+}
